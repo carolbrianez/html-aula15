@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor</title>
+    <script>
+        window.onload = inicio;
+
+        function inicio() {
+            let botao = document.getElementById('botao');
+            botao.addEventListener('click', envia);
+        }
+
+        function envia() {
+            let valor = document.getElementById('valor_reais').value;
+            let saida = document.getElementById('saida');
+
+            const xhttp = new XMLHttpRequest();
+            xhttp.onload = function () {
+                let objetoRecebido = JSON.parse(this.responseText);
+                saida.innerHTML = "US$ " + objetoRecebido.valor_convertido;
+            }
+            xhttp.open("GET", "converte.php?valor_reais=" + encodeURIComponent(valor), true);
+            xhttp.send();
+        }
+    </script>
+</head>
+
+<body>
+    <label for="valor_reais">Valor em Reais:</label>
+    <input type="text" id="valor_reais"><br><br>
+    <button id="botao">Converter</button>
+    <p id="saida"></p>
+</body>
+
+</html>
